@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ليالي القاهرة | حجز أماكن السهر</title>
+  <meta name="description" content="احجز ليلتك في العجوزة أو المهندسين أو الجيزة وتواصل معنا على واتساب.">
+  <style>
+    :root { --gold:#f4cf3e; --pink:#ff4d8d; --blue:#59ccff; --muted:#c8cad8; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:#fff; font-family:Tahoma,Arial,sans-serif; background:radial-gradient(circle at 15% 8%,#24204b 0,transparent 32%),radial-gradient(circle at 85% 30%,#551735 0,transparent 28%),#080914; }
+    main { width:min(760px,100%); margin:auto; padding:0 16px 48px; }
+    .hero { min-height:calc(100vh - 18px); margin-bottom:24px; padding:18px; border-radius:0 0 28px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; background:radial-gradient(ellipse at 50% 38%,#35174a 0%,#100819 48%,#030306 100%); box-shadow:0 18px 45px #0008; }
+    .topbar { width:100%; display:grid; grid-template-columns:44px 1fr 66px; align-items:center; gap:8px; direction:ltr; }
+    .menu { color:white; text-decoration:none; font-size:28px; width:42px; height:42px; display:grid; place-items:center; }
+    .brand { direction:rtl; min-height:68px; border:1px solid #55cfff; border-radius:12px; display:grid; place-items:center; font-weight:900; color:#f8e4ad; line-height:1.25; }
+    .brand b { display:block; color:#8feaff; font-family:Georgia,serif; letter-spacing:1px; }
+    .logo { width:66px; height:66px; border-radius:50%; border:3px solid #55cfff; display:grid; place-items:center; box-shadow:0 0 20px #55cfff88; background:#080914; color:var(--gold); font-size:32px; font-family:Georgia,serif; }
+    .hero-content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; }
+    .kicker { border:1px solid #c77bff; border-radius:999px; padding:10px 18px; color:#f3dcff; font-size:13px; letter-spacing:2px; }
+    h1 { margin:20px 0 10px; color:var(--gold); font-size:clamp(38px,9vw,64px); line-height:1.25; }
+    .intro { max-width:390px; margin:8px 0 18px; padding:9px 14px; border:1px solid #d9b45b; border-radius:999px; color:#f5dfaa; line-height:1.7; }
+    .year { width:54px; height:54px; margin:0 0 18px; display:grid; place-items:center; border:2px solid #55cfff; border-radius:50%; color:#b9efff; box-shadow:0 0 18px #55cfff66; }
+    .primary { display:block; width:min(560px,100%); padding:15px 20px; border-radius:999px; background:linear-gradient(105deg,#f5ce27,#c58a05); color:#17100a; text-decoration:none; font-weight:900; font-size:18px; }
+    .explore { margin-top:24px; color:#b9efff; border:1px solid #55cfff; border-radius:999px; padding:10px 18px; text-decoration:none; }
+    .social { display:flex; gap:12px; margin-top:18px; }
+    .social a { width:48px; height:48px; display:grid; place-items:center; border:1px solid #ffffff30; border-radius:50%; color:#fff; text-decoration:none; font-weight:bold; }
+    .card { margin:16px 0; padding:22px; border:1px solid #ffffff18; border-radius:22px; background:#121426dd; box-shadow:0 12px 30px #0003; }
+    .card h2 { margin-top:0; }
+    .card p { color:var(--muted); line-height:1.8; }
+    .venues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .venue { overflow:hidden; border:1px solid #ffffff20; border-radius:18px; background:#17192e; }
+    .venue-head { height:150px; display:flex; align-items:flex-end; padding:16px; background:linear-gradient(135deg,#3d294d,#15182d); position:relative; }
+    .venue-head:before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 70% 30%,#55cfff22,transparent 30%); }
+    .venue-head h3 { position:relative; margin:0; font-size:22px; text-shadow:0 2px 8px #000; }
+    .venue-body { padding:16px; }
+    .price { display:flex; justify-content:space-between; align-items:center; margin:8px 0; color:#f1edf5; }
+    .price strong { color:#ffd52f; font-size:21px; }
+    .included { color:#c2c4d6; line-height:1.7; font-size:13px; }
+    .book { display:block; margin-top:14px; padding:12px; border-radius:12px; background:linear-gradient(100deg,var(--pink),#a52cff); color:white; text-align:center; text-decoration:none; font-weight:bold; }
+    .booking-form { display:grid; gap:13px; margin-top:18px; }
+    .booking-form label { display:grid; gap:7px; font-weight:bold; font-size:14px; }
+    input, select { width:100%; min-height:52px; padding:12px 14px; border:1px solid #ffffff24; border-radius:12px; background:#090b19; color:white; font:inherit; direction:rtl; }
+    input[type=datetime-local] { color-scheme:dark; }
+    button { border:0; cursor:pointer; }
+    .phone { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .pill { padding:8px 12px; border:1px solid #ffffff20; border-radius:999px; color:#e7e7f5; text-decoration:none; }
+    footer { text-align:center; color:#898ba6; font-size:13px; padding:18px 0 0; }
+    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 62px}.logo{width:62px;height:62px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="topbar">
+      <a class="menu" href="#venues" aria-label="استكشف الأماكن">☰</a>
+      <div class="brand">ليالي القاهرة <b>Night Club</b></div>
+      <div class="logo">NC</div>
+    </div>
+    <div class="hero-content">
+      <div class="kicker">WELCOME TO LYALY CAIRO</div>
+      <h1>أفضل أماكن السهر<br>بالقاهرة</h1>
+      <p class="intro">عيش سهرتك بأجواء راقية ومميزة.<br>حفلات وموسيقى وحجز بكل سهولة وأمان.</p>
+      <div class="year">2027</div>
+      <a class="primary" href="#booking">احجز ليلتك الآن ←</a>
+      <a class="explore" href="#venues">اكتشف أماكن السهر والأسعار</a>
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/share/1CQqgw9VMt/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="فيسبوك">f</a>
+      <a href="https://www.tiktok.com/@night_elaguza44?_r=1&_t=ZS-9CTPDNR2ezk" target="_blank" rel="noopener" aria-label="تيك توك">T</a>
+      <a href="https://wa.me/201027316828?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A7%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener" aria-label="واتساب">W</a>
+    </div>
+  </header>
+  <section class="card" id="venues">
+    <h2>أسعار تذاكر الدخول 🎟️</h2>
+    <p>اختار المكان ونوع التيكت المناسب ليك. الأسعار تشمل المشروبات والضيافة الموضحة.</p>
+    <div class="venues">
+      <article class="venue">
+        <div class="venue-head"><h3>العجوزة</h3></div>
+        <div class="venue-body">
+          <div class="price"><span>تيكت عادي</span><strong>1000 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
+          <div class="price"><span>VIP</span><strong>1500 ج</strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
+          <a class="book" href="#booking" data-location="العجوزة">احجز الآن</a>
+        </div>
+      </article>
+      <article class="venue">
+        <div class="venue-head"><h3>المهندسين</h3></div>
+        <div class="venue-body">
+          <div class="price"><span>تيكت عادي</span><strong>1500 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
+          <div class="price"><span>VIP</span><strong>2000 ج</strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
+          <a class="book" href="#booking" data-location="المهندسين">احجز الآن</a>
+        </div>
+      </article>
+      <article class="venue">
+        <div class="venue-head"><h3>الجيزة</h3></div>
+        <div class="venue-body">
+          <div class="price"><span>تيكت عادي</span><strong>1000 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
+          <div class="price"><span>VIP</span><strong>1500 ج</strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
+          <a class="book" href="#booking" data-location="الجيزة">احجز الآن</a>
+        </div>
+      </article>
+    </div>
+    <div class="phone"><a class="pill" href="tel:+201027316828">📞 +20 102 731 6828</a><span class="pill">🕗 يوميًا من 8 مساءً إلى 7 صباحًا</span></div>
+  </section>
+  <section class="card" id="booking">
+    <h2>احجز ليلتك 🎟️</h2>
+    <p>املأ البيانات، وهيتفتح واتساب برسالة حجز جاهزة.</p>
+    <form class="booking-form" id="bookingForm">
+      <label>اسمك<input name="guestName" maxlength="80" required placeholder="اكتب اسمك"></label>
+      <label>كام فرد؟
+        <select name="guests" required><option value="" selected disabled>اختار عدد الأفراد</option><option>1 فرد</option><option>2 أفراد</option><option>3 أفراد</option><option>4 أفراد</option><option>5 أفراد</option><option>6 أفراد</option><option>7 أفراد</option><option>8 أفراد أو أكثر</option></select>
+      </label>
+      <label>رقم تلفونك<input name="phone" inputmode="tel" maxlength="20" required placeholder="01xxxxxxxxx"></label>
+      <label>ميعاد الوصول<input name="arrival" type="datetime-local" required></label>
+      <label>تحديد المكان
+        <select name="location" required><option value="" selected disabled>اختار المنطقة</option><option>الجيزة</option><option>العجوزة</option><option>المهندسين</option></select>
+      </label>
+      <button class="primary" type="submit">📲 إرسال طلب الحجز على واتساب</button>
+    </form>
+  </section>
+  <footer>© Night Club — Nights of Cairo</footer>
+</main>
+<script>
+document.querySelectorAll('.book').forEach(function(link){link.addEventListener('click',function(){document.querySelector('[name="location"]').value=link.dataset.location;});});
+document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(e.target);const m=['طلب حجز - ليالي القاهرة','الاسم: '+String(d.get('guestName')).trim(),'عدد الأفراد: '+String(d.get('guests')).trim(),'رقم التلفون: '+String(d.get('phone')).trim(),'ميعاد الوصول: '+String(d.get('arrival')).trim().replace('T',' الساعة '),'المكان: '+String(d.get('location')).trim()].join('\n');window.location.href='https://wa.me/201027316828?text='+encodeURIComponent(m);});
+</script>
+</body>
+</html>
